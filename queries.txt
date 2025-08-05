@@ -1,0 +1,34 @@
+
+//Retrieve all orders with the order_status "shipped"
+1) db.orders.find(
+    {
+order_status:"shipped"
+}
+)
+
+Update the total_amount of the order with order_id: 1 to 70000.
+2) db.orders.updateOne(
+    {order_id:1},
+    {$set:{total_amount:70000}}
+)
+
+Delete the order with order_id: 4.
+3)  db.orders.deleteOne(
+    {order_id:4}
+)
+
+Retrieve the order with the customer_name: "Alice Johnson".
+4) db.orders.findOne(
+    {customer_name:"Alice Johnson"}
+)
+
+Update the order_status of the order with order_id: 2 to "delivered".
+5) db.orders.updateOne(
+    {order_id:2},
+    {$set:{order_status:"delivered"}}
+)
+
+Retrieve all orders with a total_amount greater than or equal to 15000.
+6) db.orders.find(
+    {total_amount:{$gte:15000}}
+)
